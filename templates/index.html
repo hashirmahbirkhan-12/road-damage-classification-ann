@@ -12,14 +12,14 @@
       <span class="brand-icon">RG</span>
       <span>RoadGuard <b>AI</b></span>
     </a>
-    <span class="nav-tag">ANN · IMAGE CLASSIFICATION</span>
+    <span class="nav-tag">ANN + CNN &middot; IMAGE CLASSIFICATION</span>
   </nav>
 
   <main>
     <section class="hero">
       <div class="eyebrow"><span class="pulse"></span> ROAD SURFACE ANALYSIS</div>
       <h1>See the damage.<br><span>Understand the road.</span></h1>
-      <p class="hero-copy">Upload a road surface image and let the Artificial Neural Network classify it as a crack, pothole, or surface erosion.</p>
+      <p class="hero-copy">Upload a road surface image and select either ANN or CNN to classify it as a crack, pothole, or surface erosion.</p>
       <div class="class-chips">
         <span>01 &nbsp; Crack</span><span>02 &nbsp; Pothole</span><span>03 &nbsp; Surface Erosion</span>
       </div>
@@ -35,8 +35,8 @@
             <label for="model">SELECT AI MODEL</label>
 
 <select name="model" id="model">
-    <option value="CNN" selected>CNN (76.52% Accuracy)</option>
-    <option value="ANN">ANN (57.39% Accuracy)</option>
+    <option value="CNN" {% if selected_model == 'CNN' %}selected{% endif %}>CNN (76.52% Accuracy)</option>
+    <option value="ANN" {% if selected_model == 'ANN' %}selected{% endif %}>ANN (57.39% Accuracy)</option>
 </select>
           <label class="dropzone" for="road_image" id="dropzone">
             <input type="file" name="road_image" id="road_image" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*" required>
@@ -47,13 +47,13 @@
           </label>
           <button type="submit" class="predict-button">Analyze road surface <span>&rarr;</span></button>
         </form>
-        <div class="privacy-note"><span>&#9679;</span> Image processing runs locally on this computer.</div>
+        <div class="privacy-note"><span>&#9679;</span> Image processing runs locally on this computer.</div>
       </div>
 
       <div class="panel result-panel">
         <div class="panel-heading">
           <div><span class="step">STEP 02</span><h2>Classification result</h2></div>
-          <span class="result-symbol">&#8961;</span>
+          <span class="result-symbol">&#8961;</span>
         </div>
 
         {% if error %}
@@ -91,10 +91,24 @@
     </section>
 
     <section class="info-grid">
-      <article><span class="info-number">01</span><h3>Image preprocessing</h3><p>Images are converted to RGB, resized to 64 Ã— 64 pixels, and normalized to values between 0 and 1.</p></article>
-      <article><span class="info-number">02</span><h3>ANN prediction</h3><p>The trained fully connected neural network outputs scores for the three road-damage classes.</p></article>
-      <article><span class="info-number">03</span><h3>Evaluation context</h3><p>The project report records 57.39% test accuracy on 230 unseen images. Results may vary on new photos.</p></article>
-    </section>
+  <article>
+    <span class="info-number">01</span>
+    <h3>Image preprocessing</h3>
+    <p>Images are converted to RGB, resized to 64 x 64 pixels, and processed according to the selected model.</p>
+  </article>
+
+  <article>
+    <span class="info-number">02</span>
+    <h3>AI model prediction</h3>
+    <p>Select ANN or CNN to classify road damage and view prediction scores for all three classes.</p>
+  </article>
+
+  <article>
+    <span class="info-number">03</span>
+    <h3>Model comparison</h3>
+    <p>ANN achieved 57.39% accuracy and CNN achieved 76.52% accuracy on the same 230 test images.</p>
+  </article>
+</section>
     <p class="disclaimer">Academic demonstration only. This classifier may be wrong and should not replace a professional road-safety inspection. Output scores are model scores, not guaranteed real-world probabilities.</p>
   </main>
 
