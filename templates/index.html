@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadGuard AI | Road Damage Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/">
+      <span class="brand-icon">RG</span>
+      <span>RoadGuard <b>AI</b></span>
+    </a>
+    <span class="nav-tag">ANN · IMAGE CLASSIFICATION</span>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> ROAD SURFACE ANALYSIS</div>
+      <h1>See the damage.<br><span>Understand the road.</span></h1>
+      <p class="hero-copy">Upload a road surface image and let the Artificial Neural Network classify it as a crack, pothole, or surface erosion.</p>
+      <div class="class-chips">
+        <span>01 &nbsp; Crack</span><span>02 &nbsp; Pothole</span><span>03 &nbsp; Surface Erosion</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel upload-panel">
+        <div class="panel-heading">
+          <div><span class="step">STEP 01</span><h2>Upload a road image</h2></div>
+          <span class="upload-symbol">↑</span>
+        </div>
+        <form method="post" enctype="multipart/form-data" id="upload-form">
+          <label class="dropzone" for="road_image" id="dropzone">
+            <input type="file" name="road_image" id="road_image" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*" required>
+            <span class="image-icon">▧</span>
+            <strong id="file-title">Choose an image to analyze</strong>
+            <span id="file-subtitle">JPG, PNG, WEBP or BMP · Max 8 MB</span>
+            <span class="browse-button">Browse files</span>
+          </label>
+          <button type="submit" class="predict-button">Analyze road surface <span>→</span></button>
+        </form>
+        <div class="privacy-note"><span>●</span> Image processing runs locally on this computer.</div>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-heading">
+          <div><span class="step">STEP 02</span><h2>Classification result</h2></div>
+          <span class="result-symbol">⌁</span>
+        </div>
+
+        {% if error %}
+          <div class="message error"><b>Unable to complete prediction</b><p>{{ error }}</p></div>
+        {% endif %}
+
+        {% if prediction %}
+          <div class="result-ready">
+            {% if uploaded_image %}
+            <img class="preview-image" src="{{ url_for('uploaded_file', filename=uploaded_image) }}" alt="Uploaded road surface image">
+            {% endif %}
+            <div class="result-label">PREDICTED CLASS</div>
+            <h3>{{ prediction }}</h3>
+            <p class="result-explain">This is the class with the highest output score from the trained ANN.</p>
+            <div class="scores">
+              {% for item in probabilities %}
+              <div class="score-row">
+                <div class="score-top"><span>{{ item.name }}</span><b>{{ "%.2f"|format(item.percent) }}%</b></div>
+                <div class="bar"><span style="width: {{ [item.percent, 100]|min }}%"></span></div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% else %}
+          <div class="empty-result">
+            <div class="scan-art"><div class="scan-road"></div><div class="scan-line"></div><span>?</span></div>
+            <h3>Your result will appear here</h3>
+            <p>Upload a clear image of a damaged road, then select Analyze to view the predicted class and output scores.</p>
+          </div>
+        {% endif %}
+        <div class="model-status {% if model_ready %}status-found{% else %}status-missing{% endif %}">
+          <span class="status-dot"></span><span>{{ status_message }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article><span class="info-number">01</span><h3>Image preprocessing</h3><p>Images are converted to RGB, resized to 64 × 64 pixels, and normalized to values between 0 and 1.</p></article>
+      <article><span class="info-number">02</span><h3>ANN prediction</h3><p>The trained fully connected neural network outputs scores for the three road-damage classes.</p></article>
+      <article><span class="info-number">03</span><h3>Evaluation context</h3><p>The project report records 57.39% test accuracy on 230 unseen images. Results may vary on new photos.</p></article>
+    </section>
+    <p class="disclaimer">Academic demonstration only. This classifier may be wrong and should not replace a professional road-safety inspection. Output scores are model scores, not guaranteed real-world probabilities.</p>
+  </main>
+
+  <footer><span>ROADGUARD AI</span><span>ANN LAB PROJECT · SZABIST</span></footer>
+  <script>
+    const input = document.getElementById('road_image');
+    const title = document.getElementById('file-title');
+    const subtitle = document.getElementById('file-subtitle');
+    const zone = document.getElementById('dropzone');
+    input.addEventListener('change', () => {
+      if (input.files && input.files[0]) {
+        title.textContent = input.files[0].name;
+        subtitle.textContent = (input.files[0].size / (1024 * 1024)).toFixed(2) + ' MB selected';
+        zone.classList.add('selected');
+      }
+    });
+    ['dragenter', 'dragover'].forEach(evt => zone.addEventListener(evt, e => {
+      e.preventDefault(); zone.classList.add('dragging');
+    }));
+    ['dragleave', 'drop'].forEach(evt => zone.addEventListener(evt, e => {
+      e.preventDefault(); zone.classList.remove('dragging');
+    }));
+    zone.addEventListener('drop', e => {
+      if (e.dataTransfer.files.length) {
+        input.files = e.dataTransfer.files;
+        input.dispatchEvent(new Event('change'));
+      }
+    });
+  </script>
+</body>
+</html>

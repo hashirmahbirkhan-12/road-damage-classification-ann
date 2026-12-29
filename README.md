@@ -1,42 +1,74 @@
-# Multi-Class Road Surface Damage Classification from Images Using ANN
+# RoadGuard AI — Flask Front End for ANN Road Damage Classification
 
-An Artificial Neural Network (ANN) that classifies road-surface images into three damage classes: **Crack**, **Pothole** and **Surface Erosion**. The project was built in Python with TensorFlow/Keras and run in Jupyter Notebook.
+This is a Flask web application designed for the GitHub project:
+https://github.com/hashirmahbirkhan-12/road-damage-classification-ann
 
-## Dataset
-- **Source:** Multiclass Road Surface Damage Classification Dataset, Mendeley Data - https://data.mendeley.com/datasets/697w4jkr2x
-- **Size:** 1,530 RGB images in 3 classes (Crack: 478, Pothole: 401, Surface Erosion: 651)
-- The dataset is not included in this repository because of its size. Download it from the link above and place the ZIP next to the notebook.
+It uses the existing ANN's three classes: **Crack**, **Pothole**, and **Surface Erosion**.
 
-## Method
-1. **Preprocessing:** images resized to 64 x 64, pixel values rescaled to 0-1, stratified split into train (70%, 1,071 images), validation (15%, 229) and test (15%, 230).
-2. **Model:** fully connected ANN on flattened pixels: Dense(512) -> Dense(256) -> Dense(128) -> Dense(3, softmax), with batch normalisation, dropout (0.4 and 0.3), and light data augmentation (horizontal flip, small rotation). Total parameters: 6,459,651.
-3. **Training:** Adam optimiser (learning rate 1e-3), class weights to balance the classes, early stopping and learning-rate reduction on plateau. Training stopped early at epoch 46 of a maximum of 60.
-4. **Evaluation:** accuracy, precision, recall, F1-score and confusion matrix on the unseen test set.
+## Important: the trained model file is not included here
 
-## Results (test set, 230 images)
-| Class | Precision | Recall | F1-score | Support |
-|---|---|---|---|---|
-| Crack | 0.49 | 0.68 | 0.57 | 72 |
-| Pothole | 0.56 | 0.45 | 0.50 | 60 |
-| Surface Erosion | 0.67 | 0.57 | 0.62 | 98 |
-| **Overall accuracy** | | | **0.57** | 230 |
+The GitHub repository contains the Jupyter Notebook and result files, but the application needs the trained model file at:
 
-Test accuracy: **57.39%**, test loss: 0.9104.
+`results/road_damage_ann.keras`
 
-### Figures
-| | |
-|---|---|
-| ![Class distribution](results/class_distribution.png) | ![Sample images](results/sample_images.png) |
-| ![Training curves](results/training_curves.png) | ![Confusion matrix](results/confusion_matrix.png) |
+The notebook saves the model with this filename near its final cells. Run the notebook successfully and make sure the saved model is in this Flask project's `results` folder. Do not rename the model to another architecture or substitute an unrelated model.
 
-![Sample predictions](results/sample_predictions.png)
+## Windows setup
 
-## How to run
-1. Install the requirements: `pip install -r requirements.txt`
-2. Download the dataset ZIP from the Mendeley link and place it in the same folder as the notebook.
-3. Open `road_damage_ann_jupyter.ipynb`, set `ZIP_PATH` to the ZIP's file name, and run the cells from top to bottom.
+1. Install Python compatible with TensorFlow 2.21 (Python 3.11–3.13 is recommended; use the same Python version that worked for your notebook).
+2. Extract this ZIP to a simple location, for example `C:\Users\YourName\Desktop\Road_Damage_Classification_Flask`.
+3. Copy your trained model from your original notebook project into this folder as:
+   `results\road_damage_ann.keras`
+4. Open Command Prompt in this project folder.
+5. Create and activate a virtual environment:
 
-## Repository contents
-- `road_damage_ann_jupyter.ipynb` - full notebook (data loading, model, training, evaluation)
-- `results/` - saved figures, metrics and model summary
-- `requirements.txt` - Python dependencies
+   ```bat
+   py -m venv .venv
+   .venv\Scripts\activate
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+6. Start the web app:
+
+   ```bat
+   python app.py
+   ```
+
+7. Open this address in Chrome: `http://127.0.0.1:5000`
+
+## If you only have the GitHub repository
+
+1. Open the repository and download the notebook:
+   `road_damage_ann_jupyter.ipynb`
+2. Download the dataset from the Mendeley link shown in the repository README.
+3. Follow the notebook's instructions and run its cells from top to bottom. Training can take time on a CPU.
+4. The notebook should save `results/road_damage_ann.keras`. Copy that file into this project's `results` folder.
+5. Run the Flask steps above.
+
+Repository: https://github.com/hashirmahbirkhan-12/road-damage-classification-ann  
+Dataset: https://data.mendeley.com/datasets/697w4jkr2x
+
+## How predictions work
+
+- The image is opened as RGB.
+- It is resized to 64 × 64 pixels.
+- Pixel values are divided by 255 to scale them into 0–1.
+- The 64 × 64 × 3 array is flattened into 12,288 values, matching the fully connected ANN input.
+- The model output scores are displayed for Crack, Pothole and Surface Erosion.
+
+The class order must match the notebook's `class_names`. The original dataset uses folder names in alphabetical order, which is expected to be `Crack`, `Pothole`, `Surface Erosion`. If your notebook prints a different class order, update `CLASS_NAMES` in `app.py` to match it exactly.
+
+## Reported model performance
+
+The project report describes 57.39% test accuracy on 230 unseen images. This is not a guarantee of accuracy on new photos. Output scores are model scores and should not be described as calibrated probabilities.
+
+## Troubleshooting
+
+- **Model file missing:** place `road_damage_ann.keras` inside the `results` folder.
+- **TensorFlow import or loading error:** check that the installed Python and TensorFlow versions match the environment used to save the model.
+- **Unexpected number of model outputs:** verify that the model is the original three-class ANN.
+- **Wrong class labels:** verify the notebook's printed `class_names` and update `CLASS_NAMES`.
+- **Upload not accepted:** use JPG/JPEG/PNG/WEBP/BMP and keep the file under 8 MB.
+
+This is a local academic demonstration. It is not a road-safety inspection system.
