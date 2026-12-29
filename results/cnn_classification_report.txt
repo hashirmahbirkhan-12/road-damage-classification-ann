@@ -1,0 +1,9 @@
+                 precision    recall  f1-score   support
+
+          Crack       0.77      0.76      0.77        72
+        Pothole       0.88      0.70      0.78        60
+Surface Erosion       0.71      0.81      0.76        98
+
+       accuracy                           0.77       230
+      macro avg       0.79      0.76      0.77       230
+   weighted avg       0.77      0.77      0.77       230
