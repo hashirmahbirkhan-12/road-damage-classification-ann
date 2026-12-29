@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -29,25 +29,31 @@
       <div class="panel upload-panel">
         <div class="panel-heading">
           <div><span class="step">STEP 01</span><h2>Upload a road image</h2></div>
-          <span class="upload-symbol">↑</span>
+          <span class="upload-symbol">&uarr;</span>
         </div>
         <form method="post" enctype="multipart/form-data" id="upload-form">
+            <label for="model">SELECT AI MODEL</label>
+
+<select name="model" id="model">
+    <option value="CNN" selected>CNN (76.52% Accuracy)</option>
+    <option value="ANN">ANN (57.39% Accuracy)</option>
+</select>
           <label class="dropzone" for="road_image" id="dropzone">
             <input type="file" name="road_image" id="road_image" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*" required>
-            <span class="image-icon">▧</span>
+            <span class="image-icon">&#9639;</span>
             <strong id="file-title">Choose an image to analyze</strong>
             <span id="file-subtitle">JPG, PNG, WEBP or BMP · Max 8 MB</span>
             <span class="browse-button">Browse files</span>
           </label>
-          <button type="submit" class="predict-button">Analyze road surface <span>→</span></button>
+          <button type="submit" class="predict-button">Analyze road surface <span>&rarr;</span></button>
         </form>
-        <div class="privacy-note"><span>●</span> Image processing runs locally on this computer.</div>
+        <div class="privacy-note"><span>&#9679;</span> Image processing runs locally on this computer.</div>
       </div>
 
       <div class="panel result-panel">
         <div class="panel-heading">
           <div><span class="step">STEP 02</span><h2>Classification result</h2></div>
-          <span class="result-symbol">⌁</span>
+          <span class="result-symbol">&#8961;</span>
         </div>
 
         {% if error %}
@@ -61,7 +67,7 @@
             {% endif %}
             <div class="result-label">PREDICTED CLASS</div>
             <h3>{{ prediction }}</h3>
-            <p class="result-explain">This is the class with the highest output score from the trained ANN.</p>
+            <p class="result-explain">This is the class with the highest output score from the selected AI model.</p>
             <div class="scores">
               {% for item in probabilities %}
               <div class="score-row">
@@ -85,7 +91,7 @@
     </section>
 
     <section class="info-grid">
-      <article><span class="info-number">01</span><h3>Image preprocessing</h3><p>Images are converted to RGB, resized to 64 × 64 pixels, and normalized to values between 0 and 1.</p></article>
+      <article><span class="info-number">01</span><h3>Image preprocessing</h3><p>Images are converted to RGB, resized to 64 Ã— 64 pixels, and normalized to values between 0 and 1.</p></article>
       <article><span class="info-number">02</span><h3>ANN prediction</h3><p>The trained fully connected neural network outputs scores for the three road-damage classes.</p></article>
       <article><span class="info-number">03</span><h3>Evaluation context</h3><p>The project report records 57.39% test accuracy on 230 unseen images. Results may vary on new photos.</p></article>
     </section>
@@ -120,3 +126,7 @@
   </script>
 </body>
 </html>
+
+
+
+
